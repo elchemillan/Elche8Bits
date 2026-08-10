@@ -130,9 +130,9 @@ export const DEFAULT_GITHUB_REPOS: GitHubRepo[] = [
 export const DEFAULT_PORTFOLIO_CONFIG: PortfolioConfig = {
   theme: 'slate',
   title: 'Jose Ignacio Millán',
-  role: 'Frontend & Mobile Developer',
-  tagline: 'Frontend Developer apasionado por crear interfaces modernas, escalables y orientadas a la experiencia del usuario.',
-  aboutMe: 'Soy Jose Ignacio Millán, un desarrollador enfocado en crear experiencias interactivas y eficientes en el frontend (React, TypeScript, Tailwind CSS) y expandiendo mis capacidades al desarrollo de aplicaciones móviles con Kotlin. Con 4 años de experiencia en la web, siempre estoy listo para enfrentar nuevos desafíos técnicos.',
+  role: 'Frontend Developer · Video Editor · Estratega Digital',
+  tagline: 'Transformando datos en estrategias y contenido audiovisual en audiencias sólidas.',
+  aboutMe: 'Utilizo herramientas avanzadas como Power BI, Excel y Dashboards estratégicos para analizar métricas de rendimiento y engagement, transformando esos insights en estrategias de comunicación y videos de alta retención (mediante CapCut y edición profesional). He colaborado con agencias internacionales y sectores educativos optimizando procesos, liderando la reputación digital y generando contenido audiovisual que realmente convierte visitas en audiencias sólidas.',
   statusText: 'Disponible para proyectos y ofertas',
   statusType: 'available',
   location: 'Venezuela',
