@@ -131,7 +131,7 @@ export const DEFAULT_PORTFOLIO_CONFIG: PortfolioConfig = {
   theme: 'slate',
   title: 'Jose Ignacio Millán',
   role: 'Frontend & Mobile Developer',
-  tagline: 'Desarrollador Frontend con más de 4 años de experiencia creando interfaces modernas.',
+  tagline: 'Frontend Developer apasionado por crear interfaces modernas, escalables y orientadas a la experiencia del usuario.',
   aboutMe: 'Soy Jose Ignacio Millán, un desarrollador enfocado en crear experiencias interactivas y eficientes en el frontend (React, TypeScript, Tailwind CSS) y expandiendo mis capacidades al desarrollo de aplicaciones móviles con Kotlin. Con 4 años de experiencia en la web, siempre estoy listo para enfrentar nuevos desafíos técnicos.',
   statusText: 'Disponible para proyectos y ofertas',
   statusType: 'available',

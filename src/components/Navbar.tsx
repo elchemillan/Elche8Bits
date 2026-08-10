@@ -106,7 +106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </form>
 
-          {/* Navigation View Modes */}
+          {/* Navigation View Modes - only show preview */}
           <div className="flex items-center gap-1 bg-slate-900/90 p-1 rounded-lg border border-slate-800">
             <button
               onClick={() => setActiveTab('preview')}
@@ -118,30 +118,6 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Eye className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Vista Previa</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('editor')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                activeTab === 'editor'
-                  ? 'bg-cyan-500 text-slate-950 font-semibold shadow-md'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Personalizar</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('guide')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
-                activeTab === 'guide'
-                  ? 'bg-cyan-500 text-slate-950 font-semibold shadow-md'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              <Rocket className="w-3.5 h-3.5" />
-              <span className="hidden md:inline">Publicar en GitHub Pages</span>
             </button>
           </div>
 
