@@ -19,7 +19,7 @@ import { GitHubUser, GitHubRepo, PortfolioConfig, ThemePreset } from './types';
 import { Github, RefreshCw, Sparkles, CheckCircle2, AlertCircle, Eye, Rocket, SlidersHorizontal } from 'lucide-react';
 
 export default function App() {
-  const [githubUsername, setGithubUsername] = useState<string>('desarrollador-pro');
+  const [githubUsername, setGithubUsername] = useState<string>('elchemillan');
   const [user, setUser] = useState<GitHubUser>(DEFAULT_GITHUB_USER);
   const [repos, setRepos] = useState<GitHubRepo[]>(DEFAULT_GITHUB_REPOS);
   const [config, setConfig] = useState<PortfolioConfig>(() => {
@@ -40,6 +40,11 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('devpage_config', JSON.stringify(config));
   }, [config]);
+
+  // Auto-sync user data on first load if it's the default placeholder
+  useEffect(() => {
+    handleSearchUser('elchemillan');
+  }, []);
 
   // Show temporary toast message
   const showToast = (msg: string) => {
