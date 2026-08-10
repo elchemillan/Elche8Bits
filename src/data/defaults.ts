@@ -173,19 +173,43 @@ export const DEFAULT_PORTFOLIO_CONFIG: PortfolioConfig = {
   experiences: [
     {
       id: 'exp-1',
-      role: 'Senior Full Stack Engineer',
-      company: 'Innovatech Solutions',
-      period: '2022 - Presente',
-      description: 'Liderazgo técnico en la migración de microservicios, optimización de velocidad de carga en un 40% e implementación de pipelines de CI/CD automatizados.',
-      tags: ['React', 'Node.js', 'TypeScript', 'AWS', 'Docker']
+      role: 'Editor de Vídeo',
+      company: 'Bizmerk',
+      period: 'Mayo 2025 - Presente',
+      description: 'Encargado de la conceptualización, ritmo, montaje y postproducción de piezas audiovisuales dinámicas para marcas asociadas a la agencia, aplicando optimización de ganchos (hooks) en los primeros 3 segundos.',
+      tags: ['CapCut', 'Inteligencia Artificial', 'Prompts', 'Postproducción']
     },
     {
       id: 'exp-2',
-      role: 'Frontend Developer',
-      company: 'Digital Cloud Agency',
-      period: '2020 - 2022',
-      description: 'Desarrollo de interfaces accesibles para clientes internacionales, dashboards en tiempo real e integración de pasarelas de pago.',
-      tags: ['React', 'Tailwind CSS', 'Redux', 'REST APIs']
+      role: 'Promotor de Comunicaciones',
+      company: 'Fe y Alegría',
+      period: 'Septiembre 2024 - Presente',
+      description: 'Responsable de la estrategia digital y comunicacional de la institución. Gestión integral de redes sociales, community management, desarrollo de estrategias de branding y reputación digital para fortalecer la presencia en línea.',
+      tags: ['Estrategia Digital', 'Redes Sociales', 'Community Management', 'Branding', 'Análisis de Datos']
+    },
+    {
+      id: 'exp-3',
+      role: 'Monitor Regional · Power BI & Modelado de Datos',
+      company: 'Fe y Alegría',
+      period: 'Octubre 2022 - Enero 2024',
+      description: 'Evaluación y optimización de procesos de gestión pedagógicos, administrativos y socio-productivos en instituciones educativas. Sistematización de datos, coordinación de formación y elaboración de planes de intervención.',
+      tags: ['Microsoft Power BI', 'Big Data', 'Análisis de Datos', 'Estrategia Digital']
+    },
+    {
+      id: 'exp-4',
+      role: 'Coordinador de Infraestructura y Diseño Web',
+      company: 'Universidad del Zulia',
+      period: 'Febrero 2015 - Enero 2020',
+      description: 'Responsable de los sitios web de la Universidad del Zulia: gestión técnica de contenidos, formación de nuevos administradores, actualización continua de plataformas y optimización de usabilidad, accesibilidad y rendimiento.',
+      tags: ['Analítica Web', 'GIMP', 'Gestión de Plataformas', 'UX']
+    },
+    {
+      id: 'exp-5',
+      role: 'Web Developer · Diseñador y Administrador Web',
+      company: 'Bizmerk',
+      period: 'Mayo 2015 - Abril 2016',
+      description: 'Creación y publicación de contenido para sitios web garantizando altos estándares de calidad y rendimiento. Optimización SEO, experiencia de usuario y estrategia de contenido para maximizar el impacto en resultados de negocio.',
+      tags: ['Diseño Web', 'SEO', 'Analítica Web', 'UX']
     }
   ],
   showStats: true,
