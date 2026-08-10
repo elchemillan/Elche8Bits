@@ -21,6 +21,7 @@ export const AIBioModal: React.FC<AIBioModalProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [apiKey, setApiKey] = useState(() => localStorage.getItem('gemini_api_key') || '');
   const [generatedResult, setGeneratedResult] = useState<{
     tagline: string;
     aboutMe: string;
@@ -33,28 +34,64 @@ export const AIBioModal: React.FC<AIBioModalProps> = ({
     setIsLoading(true);
     setErrorMsg(null);
 
+    if (!apiKey.trim()) {
+      setErrorMsg('Por favor, introduce tu Gemini API Key en el campo correspondiente.');
+      setIsLoading(false);
+      return;
+    }
+
+    localStorage.setItem('gemini_api_key', apiKey.trim());
+
     try {
       const topLanguages = Array.from(new Set(repos.map((r) => r.language).filter(Boolean))) as string[];
+      const name = config.title || user.name || user.login;
+      const bio = user.bio;
+      const role = config.role;
+      const languages = topLanguages;
+      const reposList = repos.slice(0, 6).map((r) => ({ name: r.name, description: r.description }));
 
-      const res = await fetch('/api/ai/bio', {
+      const prompt = `
+Eres un experto redactor de perfiles profesionales para desarrolladores de software.
+Genera un resumen profesional atractivo, conciso y moderno en español para el portafolio de un desarrollador.
+
+Información del desarrollador:
+- Nombre: ${name || "Desarrollador"}
+- Bio de GitHub actual: ${bio || "No especificada"}
+- Rol / Título deseado: ${role || "Full Stack Software Engineer"}
+- Lenguajes principales: ${languages?.join(", ") || "TypeScript, JavaScript"}
+- Ejemplos de repositorios: ${reposList?.map((r: any) => `${r.name}: ${r.description || ""}`).slice(0, 5).join("; ") || "Proyectos web y aplicaciones"}
+
+Por favor devuelve una respuesta en formato JSON con la siguiente estructura:
+{
+  "tagline": "Una frase impactante de 1 línea para el título principal",
+  "aboutMe": "Un párrafo cautivador de 3-4 oraciones para la sección 'Sobre mí'",
+  "skillsSummary": "Lista corta de 4-5 fortalezas principales (ej: Arquitectura Web, APIs REST, Frontend Moderno, etc.)"
+}
+Devuelve SOLO el objeto JSON sin bloques de markdown adicionales.
+`;
+
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey.trim()}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+        },
         body: JSON.stringify({
-          name: config.title || user.name || user.login,
-          bio: user.bio,
-          role: config.role,
-          languages: topLanguages,
-          repos: repos.slice(0, 6).map((r) => ({ name: r.name, description: r.description })),
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+          },
         }),
       });
 
-      if (!res.ok) {
-        const errData = await res.json();
-        throw new Error(errData.error || 'Error al conectar con la API de IA.');
+      if (!response.ok) {
+        const errData = await response.json();
+        throw new Error(errData.error?.message || 'Error al conectar con la API de Gemini.');
       }
 
-      const data = await res.json();
-      setGeneratedResult(data);
+      const resData = await response.json();
+      const text = resData.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const parsed = JSON.parse(text);
+      setGeneratedResult(parsed);
     } catch (err: any) {
       console.error(err);
       setErrorMsg(err.message || 'Ocurrió un error al generar la biografía.');
@@ -112,9 +149,34 @@ export const AIBioModal: React.FC<AIBioModalProps> = ({
                 </p>
               </div>
 
+              {/* Gemini API Key input */}
+              <div className="max-w-sm mx-auto text-left space-y-1.5 p-4 bg-slate-950 rounded-2xl border border-slate-800">
+                <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  Gemini API Key:
+                </label>
+                <input
+                  type="password"
+                  value={apiKey}
+                  onChange={(e) => setApiKey(e.target.value)}
+                  placeholder="AIzaSy..."
+                  className="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500"
+                />
+                <p className="text-[10px] text-slate-500">
+                  ¿No tienes una clave? Consíguela gratis en{' '}
+                  <a
+                    href="https://aistudio.google.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-cyan-400 hover:underline text-cyan-300"
+                  >
+                    Google AI Studio
+                  </a>. Se guarda en local.
+                </p>
+              </div>
+
               <button
                 onClick={handleGenerate}
-                className="px-6 py-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-90 text-white font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 mx-auto"
+                className="px-6 py-3 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-90 text-white font-bold text-xs rounded-xl shadow-lg transition-all flex items-center gap-2 mx-auto cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 text-amber-300" />
                 <span>Generar Biografía Profesional</span>

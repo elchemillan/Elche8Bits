@@ -18,10 +18,14 @@ export const ReadmeModal: React.FC<ReadmeModalProps> = ({ repo, onClose }) => {
       setIsLoading(true);
       try {
         const [owner] = repo.full_name.split('/');
-        const res = await fetch(`/api/github/readme/${owner}/${repo.name}`);
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo.name}/readme`, {
+          headers: {
+            Accept: 'application/vnd.github.v3.raw',
+          },
+        });
         if (res.ok) {
-          const data = await res.json();
-          setReadmeText(data.readme || 'No se encontró archivo README.md en este repositorio.');
+          const text = await res.text();
+          setReadmeText(text || 'No se encontró archivo README.md en este repositorio.');
         } else {
           setReadmeText('No se pudo cargar el archivo README.');
         }

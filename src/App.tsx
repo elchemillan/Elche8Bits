@@ -53,14 +53,14 @@ export default function App() {
     setGithubUsername(username);
 
     try {
-      const userRes = await fetch(`/api/github/user/${username}`);
+      const userRes = await fetch(`https://api.github.com/users/${username}`);
       if (!userRes.ok) {
         throw new Error('Usuario de GitHub no encontrado.');
       }
       const userData: GitHubUser = await userRes.json();
       setUser(userData);
 
-      const reposRes = await fetch(`/api/github/repos/${username}`);
+      const reposRes = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
       if (reposRes.ok) {
         const reposData: GitHubRepo[] = await reposRes.json();
         setRepos(reposData);
