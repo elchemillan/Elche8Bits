@@ -161,13 +161,6 @@ export default function App() {
         {/* VIEW 1: Live Preview Mode */}
         {activeTab === 'preview' && (
           <div className="animate-fade-in space-y-8">
-            <GitHubSyncBanner
-              currentUser={user}
-              currentAvatar={config.customAvatarUrl || user.avatar_url}
-              onSearchUser={handleSearchUser}
-              isLoading={isLoading}
-            />
-
             <HeroSection
               user={user}
               config={config}
