@@ -4,11 +4,11 @@ import {
   Linkedin, 
   Twitter, 
   Mail, 
+  Phone,
   MapPin, 
   Briefcase, 
   FileText, 
   ExternalLink, 
-  Sparkles, 
   BookOpen, 
   Calendar, 
   Globe, 
@@ -67,179 +67,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const statusInfo = getStatusBadge();
 
   return (
-    <section id="hero-section" className="relative overflow-hidden rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl p-6 sm:p-10 mb-8 shadow-2xl">
-      {/* Background Gradient Orbs */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-        
-        {/* Left Side: Avatar & Core Profile Info */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 flex-1">
-          {/* Avatar with Animated Glow */}
-          <div className="relative group shrink-0">
-            <div className="absolute -inset-1 rounded-full bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-500 opacity-75 blur transition duration-500 group-hover:opacity-100" />
-            <img
-              src={config.customAvatarUrl || user.avatar_url}
-              alt={config.title || user.name || user.login}
-              onError={(e) => {
-                // Fallback avatar if link fails to load
-                (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(config.title || user.login)}&background=0D8ABC&color=fff&size=256`;
-              }}
-              className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full object-cover border-2 border-slate-800 shadow-xl bg-slate-800"
-            />
-            {/* Status Indicator Badge */}
-            <div className="absolute bottom-1 right-1 bg-slate-950 p-1.5 rounded-full border border-slate-800 shadow-md">
-              <span className={`block w-4 h-4 rounded-full ${statusInfo.dot} animate-pulse`} />
-            </div>
-          </div>
-
-          {/* Text Content */}
-          <div className="space-y-3">
-            {/* Status Pill */}
-            <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium border ${statusInfo.bg}`}>
-              <span className={`w-2 h-2 rounded-full ${statusInfo.dot}`} />
-              <span>{statusInfo.text}</span>
-            </div>
-
-            {/* Name & Handle */}
-            <div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
-                {config.title || user.name || user.login}
-              </h1>
-              <p className="text-lg font-semibold text-cyan-400 mt-1">
-                {config.role}
-              </p>
-              <div className="flex items-center gap-2 text-xs text-slate-400 mt-1">
-                <span>@{user.login}</span>
-                {user.company && (
-                  <>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <Briefcase className="w-3 h-3 text-slate-400" />
-                      {user.company}
-                    </span>
-                  </>
-                )}
-                {(config.location || user.location) && (
-                  <>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-slate-400" />
-                      {config.location || user.location}
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Tagline / Bio */}
-            <p className="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-normal">
-              {config.tagline || user.bio || "Desarrollador apasionado creando soluciones digitales impactantes."}
-            </p>
-
-            {/* Social & Contact Bar */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              {config.email && (
-                <a
-                  href={`mailto:${config.email}`}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/80 transition-all"
-                >
-                  <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>Email</span>
-                </a>
-              )}
-
-              {config.githubUrl && (
-                <a
-                  href={config.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/80 transition-all"
-                >
-                  <Github className="w-3.5 h-3.5 text-slate-300" />
-                  <span>GitHub</span>
-                </a>
-              )}
-
-              {config.linkedinUrl && (
-                <a
-                  href={config.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-900/40 hover:bg-blue-800/60 text-blue-200 text-xs font-medium rounded-lg border border-blue-700/50 transition-all"
-                >
-                  <Linkedin className="w-3.5 h-3.5 text-blue-400" />
-                  <span>LinkedIn</span>
-                </a>
-              )}
-
-              {config.twitterUrl && (
-                <a
-                  href={config.twitterUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/80 transition-all"
-                >
-                  <Twitter className="w-3.5 h-3.5 text-sky-400" />
-                  <span>Twitter / X</span>
-                </a>
-              )}
-
-              {config.customLinks?.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-medium rounded-lg border border-slate-700/80 transition-all"
-                >
-                  {getIconComponent(link.iconName)}
-                  <span>{link.title}</span>
-                </a>
-              ))}
-            </div>
-          </div>
+    <section id="hero-section" className="relative mb-8 overflow-hidden rounded-3xl border border-slate-800/80 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+      <div className="relative grid min-h-[620px] md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div className="group relative min-h-[360px] overflow-hidden md:min-h-full">
+          <img src={config.customAvatarUrl || user.avatar_url} alt={config.title || user.name || user.login} onError={(e) => { (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(config.title || user.login)}&background=0D8ABC&color=fff&size=768`; }} className="absolute inset-0 h-full w-full object-cover brightness-110 contrast-105 saturate-110 transition-transform duration-700 group-hover:scale-105" />
+          <div className="absolute inset-0 bg-gradient-to-b from-slate-950/5 via-transparent to-slate-950/30 md:bg-gradient-to-r md:from-transparent md:via-slate-900/35 md:to-slate-900" />
+          <div className="absolute bottom-6 left-6 flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-950/80 px-3 py-2 text-xs font-medium text-slate-200 backdrop-blur-md"><span className={`h-2.5 w-2.5 rounded-full ${statusInfo.dot} animate-pulse`} /><span>{statusInfo.text}</span></div>
         </div>
-
-        {/* Right Side: Action Buttons & AI Enhancement Button */}
-        <div className="flex flex-col sm:flex-row md:flex-col items-stretch gap-3 shrink-0 w-full md:w-auto">
-          {config.resumeUrl && config.resumeUrl !== '#' && (
-            <a
-              href={config.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold text-sm rounded-xl shadow-lg shadow-cyan-600/25 transition-all text-center"
-            >
-              <FileText className="w-4 h-4" />
-              <span>Ver Currículum</span>
-            </a>
-          )}
-
-          {onOpenAiBio && (
-            <button
-              onClick={onOpenAiBio}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700/80 text-amber-300 font-medium text-xs rounded-xl transition-all text-center group"
-            >
-              <Sparkles className="w-4 h-4 text-amber-400 group-hover:rotate-12 transition-transform" />
-              <span>Optimizar Perfil con Gemini IA</span>
-            </button>
-          )}
+        <div className="relative z-10 flex flex-col justify-center gap-6 p-6 sm:p-10 lg:p-14">
+          <div>
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">{config.title || user.name || user.login}</h1>
+            <p className="mt-2 text-lg font-semibold text-cyan-400">{config.role}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400"><span>@{user.login}</span>{user.company && <><span>•</span><span className="flex items-center gap-1"><Briefcase className="h-3 w-3" />{user.company}</span></>}{(config.location || user.location) && <><span>•</span><span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{config.location || user.location}</span></>}</div>
+          </div>
+          <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">{config.tagline || user.bio || "Desarrollador apasionado creando soluciones digitales impactantes."}</p>
+          {config.aboutMe && <div className="border-t border-slate-800/80 pt-5"><h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-cyan-400">Sobre Mí & Visión</h3><p className="text-sm leading-relaxed text-slate-300">{config.aboutMe}</p></div>}
+          <div className="flex flex-wrap items-center gap-3"><a href={`mailto:${config.email || 'jimc.inf@gmail.com'}`} className="flex items-center gap-1.5 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-200 transition-all hover:bg-cyan-500/20"><Mail className="h-3.5 w-3.5 text-cyan-400" /><span>{config.email || 'jimc.inf@gmail.com'}</span></a><a href="tel:+5804163798842" className="flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition-all hover:bg-slate-700"><Phone className="h-3.5 w-3.5 text-cyan-400" /><span>+58 0416 3798842</span></a>{config.githubUrl && <a href={config.githubUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition-all hover:bg-slate-700"><Github className="h-3.5 w-3.5" /><span>GitHub</span></a>}{config.linkedinUrl && <a href={config.linkedinUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-lg border border-blue-700/50 bg-blue-900/40 px-3 py-1.5 text-xs font-medium text-blue-200 transition-all hover:bg-blue-800/60"><Linkedin className="h-3.5 w-3.5 text-blue-400" /><span>LinkedIn</span></a>}{config.twitterUrl && <a href={config.twitterUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-800/90 px-3 py-1.5 text-xs font-medium text-slate-200 transition-all hover:bg-slate-700"><Twitter className="h-3.5 w-3.5 text-sky-400" /><span>Twitter / X</span></a>}</div>
+          <div className="flex flex-wrap gap-3">{config.resumeUrl && config.resumeUrl !== '#' && <a href={config.resumeUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-xl bg-cyan-600 px-5 py-2.5 text-center text-sm font-semibold text-white shadow-lg shadow-cyan-600/25 transition-all hover:bg-cyan-500"><FileText className="h-4 w-4" /><span>Ver Currículum</span></a>}</div>
         </div>
-
       </div>
-
-      {/* About Me Expanded Paragraph */}
-      {config.aboutMe && (
-        <div className="mt-8 pt-6 border-t border-slate-800/80">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-cyan-400 mb-2">
-            Sobre Mí & Visión
-          </h3>
-          <p className="text-slate-300 text-sm leading-relaxed">
-            {config.aboutMe}
-          </p>
-        </div>
-      )}
     </section>
   );
 };

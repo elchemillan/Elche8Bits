@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { GitHubStats } from './components/GitHubStats';
 import { ProjectsGrid } from './components/ProjectsGrid';
 import { SkillsSection } from './components/SkillsSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -25,7 +23,27 @@ export default function App() {
   const [config, setConfig] = useState<PortfolioConfig>(() => {
     const saved = localStorage.getItem('devpage_config');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* fallback */ }
+      try {
+        const savedConfig = JSON.parse(saved) as Partial<PortfolioConfig>;
+        const aiContentTools = ['Claude', 'ChatGPT', 'Gemini', 'GitHub Copilot', 'CapCut', 'Canva'];
+        const savedSkills = (savedConfig.skills || DEFAULT_PORTFOLIO_CONFIG.skills).map((skill) =>
+          aiContentTools.includes(skill.name)
+            ? { ...skill, category: 'IA & Contenido' as const }
+            : skill
+        );
+        const missingSkills = DEFAULT_PORTFOLIO_CONFIG.skills.filter(
+          (defaultSkill) => !savedSkills.some((skill) => skill.name === defaultSkill.name)
+        );
+
+        return {
+          ...DEFAULT_PORTFOLIO_CONFIG,
+          ...savedConfig,
+          aboutMe: savedConfig.aboutMe?.includes('desde 2016')
+            ? savedConfig.aboutMe
+            : DEFAULT_PORTFOLIO_CONFIG.aboutMe,
+          skills: [...savedSkills, ...missingSkills],
+        };
+      } catch (e) { /* fallback */ }
     }
     return DEFAULT_PORTFOLIO_CONFIG;
   });
@@ -77,7 +95,7 @@ export default function App() {
           title: userData.name || userData.login,
           customAvatarUrl: userData.avatar_url,
           tagline: userData.bio || prev.tagline,
-          aboutMe: userData.bio ? `${userData.bio} Con más de ${userData.public_repos} repositorios creados.` : prev.aboutMe,
+          aboutMe: prev.aboutMe,
           githubUrl: userData.html_url,
           location: userData.location || prev.location,
           email: userData.email || prev.email,
@@ -143,18 +161,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Top Navigation */}
-      <Navbar
-        githubUsername={githubUsername}
-        onSearchUser={handleSearchUser}
-        isLoading={isLoading}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        currentTheme={config.theme}
-        onThemeChange={(theme) => setConfig({ ...config, theme })}
-        onOpenAiBio={() => setIsAiModalOpen(true)}
-      />
-
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
@@ -166,10 +172,6 @@ export default function App() {
               config={config}
               onOpenAiBio={() => setIsAiModalOpen(true)}
             />
-
-            {config.showStats && (
-              <GitHubStats user={user} repos={repos} />
-            )}
 
             <ProjectsGrid
               repos={repos}

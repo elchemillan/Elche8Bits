@@ -9,7 +9,7 @@ export const DEFAULT_GITHUB_USER: GitHubUser = {
   company: 'Freelancer',
   blog: '',
   location: 'Venezuela',
-  email: '',
+  email: 'jimc.inf@gmail.com',
   bio: 'Con ya 4 años de experiencia en el FrontEnd y cada vez avanzando más y aprendiendo nuevas tecnologías para mejorar como Web Developer.',
   twitter_username: 'elchemillan',
   public_repos: 3,
@@ -132,7 +132,7 @@ export const DEFAULT_PORTFOLIO_CONFIG: PortfolioConfig = {
   title: 'Jose Ignacio Millán',
   role: 'Frontend Developer · Video Editor · Estratega Digital',
   tagline: 'Transformando datos en estrategias y contenido audiovisual en audiencias sólidas.',
-  aboutMe: 'Utilizo herramientas avanzadas como Power BI, Excel y Dashboards estratégicos para analizar métricas de rendimiento y engagement, transformando esos insights en estrategias de comunicación y videos de alta retención (mediante CapCut y edición profesional). He colaborado con agencias internacionales y sectores educativos optimizando procesos, liderando la reputación digital y generando contenido audiovisual que realmente convierte visitas en audiencias sólidas.',
+  aboutMe: 'Cuento con experiencia profesional desde 2016 en desarrollo web, análisis de datos, comunicación digital y edición de video. Trabajo con HTML, CSS y JavaScript para construir experiencias web, y combino Power BI, Excel y dashboards estratégicos para convertir métricas de rendimiento y engagement en decisiones claras. En el área audiovisual edito videos con CapCut y diseño flyers para redes sociales con Canva, apoyándome también en Claude, ChatGPT, Gemini y GitHub Copilot para investigar, prototipar y mejorar cada proyecto.',
   statusText: 'Disponible para proyectos y ofertas',
   statusType: 'available',
   location: 'Venezuela',
@@ -141,23 +141,13 @@ export const DEFAULT_PORTFOLIO_CONFIG: PortfolioConfig = {
   linkedinUrl: '',
   twitterUrl: '',
   resumeUrl: '#',
-  customLinks: [
-    { id: '1', title: 'Mi Blog Dev.to', url: 'https://dev.to', iconName: 'BookOpen' },
-    { id: '2', title: 'Agendar llamada', url: 'https://cal.com', iconName: 'Calendar' }
-  ],
+  customLinks: [],
   featuredRepoIds: [101, 102, 103, 105],
-  customProjects: [
-    {
-      id: 'custom-1',
-      title: 'AI Code Reviewer Agent',
-      description: 'Bot automatizado para GitHub Actions que analiza Pull Requests buscando vulnerabilidades de seguridad y proponiendo refactorizaciones con Gemini IA.',
-      tags: ['TypeScript', 'Gemini AI', 'GitHub Actions', 'Node.js'],
-      demoUrl: 'https://ai-reviewer-demo.dev',
-      repoUrl: 'https://github.com',
-      featured: true
-    }
-  ],
+  customProjects: [],
   skills: [
+    { name: 'HTML', category: 'Frontend', level: 95 },
+    { name: 'CSS', category: 'Frontend', level: 95 },
+    { name: 'JavaScript', category: 'Frontend', level: 92 },
     { name: 'TypeScript', category: 'Frontend', level: 95 },
     { name: 'React / Next.js', category: 'Frontend', level: 90 },
     { name: 'Tailwind CSS', category: 'Frontend', level: 95 },
@@ -169,6 +159,12 @@ export const DEFAULT_PORTFOLIO_CONFIG: PortfolioConfig = {
     { name: 'GitHub Actions / CI-CD', category: 'DevOps & Cloud', level: 88 },
     { name: 'Vite / Webpack', category: 'Herramientas', level: 90 },
     { name: 'Git & GitHub Workflows', category: 'Herramientas', level: 95 },
+    { name: 'Claude', category: 'IA & Contenido', level: 90 },
+    { name: 'ChatGPT', category: 'IA & Contenido', level: 90 },
+    { name: 'Gemini', category: 'IA & Contenido', level: 85 },
+    { name: 'GitHub Copilot', category: 'IA & Contenido', level: 90 },
+    { name: 'CapCut', category: 'IA & Contenido', level: 90 },
+    { name: 'Canva', category: 'IA & Contenido', level: 90 },
   ],
   experiences: [
     {

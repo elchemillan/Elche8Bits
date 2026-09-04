@@ -156,66 +156,6 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
         </div>
       </div>
 
-      {/* Custom Projects Highlight Card (Manual / Overrides) */}
-      {customProjects.length > 0 && activeTab === 'featured' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-          {customProjects.map((p) => (
-            <div
-              key={p.id}
-              className="bg-gradient-to-br from-indigo-950/40 to-slate-900/80 border border-indigo-500/30 rounded-2xl p-6 relative group hover:border-indigo-500 transition-all shadow-xl"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase tracking-wider">
-                  Proyecto Destacado
-                </span>
-                <div className="flex items-center gap-2">
-                  {p.demoUrl && (
-                    <a
-                      href={p.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors"
-                      title="Ver Live Demo"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                  {p.repoUrl && (
-                    <a
-                      href={p.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors"
-                      title="Código en GitHub"
-                    >
-                      <Github className="w-3.5 h-3.5" />
-                    </a>
-                  )}
-                </div>
-              </div>
-
-              <h3 className="text-lg font-bold text-white mt-3 group-hover:text-indigo-300 transition-colors">
-                {p.title}
-              </h3>
-              <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                {p.description}
-              </p>
-
-              <div className="flex flex-wrap gap-1.5 mt-4">
-                {p.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-2 py-0.5 rounded-md text-[10px] font-medium bg-slate-800/80 text-slate-300 border border-slate-700/60"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-
       {/* Main Grid of Repositories */}
       {filteredRepos.length === 0 ? (
         <div className="text-center py-12 bg-slate-900/40 rounded-2xl border border-slate-800">
@@ -224,19 +164,20 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
           <p className="text-xs text-slate-500 mt-1">Prueba cambiando la búsqueda o seleccionando otro filtro de lenguaje.</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {filteredRepos.map((repo) => {
             const isPinned = featuredIds.includes(repo.id);
 
             return (
               <div
                 key={repo.id}
-                className={`bg-slate-900/60 border rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
+                className={`group relative flex min-h-[270px] flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950 p-6 transition-all duration-300 hover:-translate-y-1 ${
                   isPinned
-                    ? 'border-cyan-500/40 hover:border-cyan-400 shadow-lg shadow-cyan-500/5'
-                    : 'border-slate-800/80 hover:border-slate-700'
+                    ? 'border-cyan-500/40 shadow-lg shadow-cyan-500/10 hover:border-cyan-400'
+                    : 'border-slate-800/80 hover:border-cyan-500/40 hover:shadow-lg hover:shadow-cyan-500/5'
                 }`}
               >
+                <div className={`absolute inset-x-0 top-0 h-1 ${isPinned ? 'bg-cyan-400' : 'bg-gradient-to-r from-cyan-500/70 via-blue-500/50 to-transparent'}`} />
                 <div>
                   {/* Top Bar: Language & Pin / External */}
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -288,12 +229,12 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-2 font-bold text-base text-white hover:text-cyan-400 transition-colors"
+                    className="group flex items-center gap-2 font-bold text-xl tracking-tight text-white transition-colors hover:text-cyan-400"
                   >
-                    <span className="truncate">{repo.name}</span>
+                    <span className="line-clamp-2">{repo.name}</span>
                   </a>
 
-                  <p className="text-xs text-slate-300 mt-2 line-clamp-3 leading-relaxed">
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-300">
                     {repo.description || 'Sin descripción en el repositorio.'}
                   </p>
 
@@ -313,7 +254,7 @@ export const ProjectsGrid: React.FC<ProjectsGridProps> = ({
                 </div>
 
                 {/* Footer Meta: Stars, Forks, README button, AI enhance */}
-                <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+                <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs text-slate-400">
                   <div className="flex items-center gap-3 font-medium">
                     <span className="flex items-center gap-1 hover:text-amber-400 transition-colors">
                       <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400/20" />
