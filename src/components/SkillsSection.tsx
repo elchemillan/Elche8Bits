@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Code, Server, Database, Cloud, Terminal, Sparkles } from 'lucide-react';
+import { Wrench, Code, Server, Database, Cloud, Terminal, Sparkles, BarChart3, Bot, Video } from 'lucide-react';
 import { SkillItem } from '../types';
 
 interface SkillsSectionProps {
@@ -8,6 +8,10 @@ interface SkillsSectionProps {
 
 export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
   const categories: SkillItem['category'][] = [
+    'Data & Analytics',
+    'IA & Automatización',
+    'Edición & Contenido',
+    'Web',
     'Frontend',
     'Backend',
     'Database',
@@ -18,6 +22,9 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
 
   const getCategoryIcon = (cat: SkillItem['category']) => {
     switch (cat) {
+      case 'Data & Analytics': return <BarChart3 className="w-4 h-4 text-cyan-400" />;
+      case 'IA & Automatización': return <Bot className="w-4 h-4 text-purple-400" />;
+      case 'Edición & Contenido': return <Video className="w-4 h-4 text-pink-400" />;
       case 'Frontend': return <Code className="w-4 h-4 text-cyan-400" />;
       case 'Backend': return <Server className="w-4 h-4 text-emerald-400" />;
       case 'Database': return <Database className="w-4 h-4 text-amber-400" />;

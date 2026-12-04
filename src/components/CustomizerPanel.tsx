@@ -429,6 +429,10 @@ export const CustomizerPanel: React.FC<CustomizerPanelProps> = ({
                   onChange={(e) => handleUpdateSkill(index, 'category', e.target.value as any)}
                   className="bg-slate-900 text-xs text-slate-300 border border-slate-800 rounded px-2 py-1"
                 >
+                  <option value="Data & Analytics">Data & Analytics</option>
+                  <option value="IA & Automatización">IA & Automatización</option>
+                  <option value="Edición & Contenido">Edición & Contenido</option>
+                  <option value="Web">Web</option>
                   <option value="Frontend">Frontend</option>
                   <option value="Backend">Backend</option>
                   <option value="Database">Database</option>

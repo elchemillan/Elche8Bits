@@ -48,7 +48,7 @@ export interface CustomLink {
 
 export interface SkillItem {
   name: string;
-  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps & Cloud' | 'Herramientas' | 'IA & Contenido';
+  category: 'Data & Analytics' | 'IA & Automatización' | 'Edición & Contenido' | 'Web' | 'Frontend' | 'Backend' | 'Database' | 'DevOps & Cloud' | 'Herramientas' | 'IA & Contenido';
   level?: number;
 }
 
